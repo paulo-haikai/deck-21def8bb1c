@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Ludotopia — Edtech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pitch.css">
+<link rel="icon" href="assets/logo/Logo_shape.png" type="image/png">
+</head>
+<body>
+
+<!-- ====== CHROME DO APP ====== -->
+<div class="progress"><span class="progress__bar" id="progressBar"></span></div>
+
+<!-- onda temporal disparada a cada transição -->
+<div class="warp" id="warp" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="appbar">
+  <a class="brand" href="#" data-goto="0" aria-label="Ludotopia — ir para a capa">
+    <img class="brand__logo brand__logo--dark" src="assets/logo/ludotopia-preto.png" alt="Ludotopia">
+    <img class="brand__logo brand__logo--light" src="assets/logo/ludotopia-branco.png" alt="" aria-hidden="true">
+  </a>
+  <div class="appbar__right">
+    <span class="counter"><b id="cur">1</b><i>/</i><span id="total">21</span></span>
+    <button class="iconbtn" id="mapBtn" title="Índice (G)" aria-label="Índice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <button class="iconbtn" id="fsBtn" title="Tela cheia (F)" aria-label="Tela cheia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Navegação de slides"></nav>
+
+<!-- ====== ÍNDICE ====== -->
+<div class="mapov" id="mapov" hidden>
+  <div class="mapov__inner">
+    <h2>Índice</h2>
+    <ol class="maplist" id="maplist"></ol>
+    <p class="mapov__hint">Setas ← → navegam · <b>F</b> tela cheia · <b>G</b> índice · <b>Esc</b> fecha</p>
+  </div>
+</div>
+
+<!-- ====== LIGHTBOX ====== -->
+<div class="lb" id="lb" hidden>
+  <button class="lb__close" id="lbClose" aria-label="Fechar (Esc)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Imagem anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Próxima imagem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <figure class="lb__fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lb__cap"><b id="lbTitle"></b><span id="lbSub"></span></figcaption>
+  </figure>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ============ 01 · CAPA ============ -->
+<section class="slide slide--cover" data-title="Capa">
+  <div class="organic" aria-hidden="true">
+    <span class="blob blob--gold"></span>
+    <span class="blob blob--teal"></span>
+    <span class="blob blob--leaf"></span>
+    <span class="sunrays"></span>
+    <span class="motes"></span>
+  </div>
+  <div class="wrap wrap--center cover">
+    <img class="cover__logo" src="assets/logo/ludotopia-preto.png" alt="Ludotopia" data-anim>
+    <span class="eyebrow" data-anim><span class="dot"></span> Plataforma educacional gamificada</span>
+    <h1 class="cover__title" data-anim>Transformando o aprender em <em>Aventura</em></h1>
+   
+    <div class="cover__meta" data-anim>
+      <span>Paulo Correia</span>
+    </div>
+  </div>
+  </section>
+
+<!-- ============ 02 · A PERGUNTA ============ -->
+<section class="slide slide--portal" data-title="Como você imagina o futuro?">
+  <div class="organic" aria-hidden="true">
+    <span class="blob blob--gold blob--glow"></span>
+    <span class="motes"></span>
+  </div>
+  <div class="wrap split split--portal">
+    <div class="split__copy">
+      <span class="kicker kicker--light" data-anim>Ludotopia</span>
+      <h2 class="ask__q" data-anim>Como você imagina o <em>futuro</em>?</h2>
+    </div>
+    <figure class="portal" data-anim>
+      <img src="assets/futuro/portal-tempo.jpg" alt="Portal do tempo: ruínas da Antiguidade acima, cidade e campo do futuro abaixo, unidos por um vórtice">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 · PROPÓSITO ============ -->
+<section class="slide slide--portal slide--purpose" data-title="Inspirar Futuros Possíveis">
+  <div class="organic" aria-hidden="true">
+    <span class="blob blob--gold blob--glow"></span>
+    <span class="blob blob--teal blob--sm"></span>
+    <span class="sunrays"></span>
+    <span class="motes"></span>
+  </div>
+  <div class="wrap wrap--center">
+    <span class="kicker kicker--light" data-anim>Propósito</span>
+    <h2 class="title title--light purpose__title" data-anim>Inspirar <em>Futuros Possíveis</em></h2>
+    <p class="manifesto" data-anim>A Ludotopia é uma <b>Edtech</b> que desenvolve soluções <b>pedagógicas</b> para fomentar o <b>letramento de futuro</b>.</p>
+  </div>
+</section>
+
+<!-- ============ 04 · PROBLEMA ============ -->
+<section class="slide" data-title="O problema">
+  <div class="organic" aria-hidden="true"><span class="blob blob--coral"></span><span class="blob blob--gold blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>O problema</span>
+    <h2 class="title" data-anim>Aprender deixou de <em>engajar</em></h2>
+    <div class="datum" data-anim>
+      <b class="datum__num">9,1 milhões</b>
+      <span class="datum__txt">de jovens brasileiros abandonaram a escola até 2023, <b>23% deles por desinteresse</b>.<i>Fonte: IBGE</i></span>
+    </div>
+    <p class="lead" data-anim>Entre as causas está o descompasso entre a forma como se ensina e os interesses dos estudantes.</p>
+    <div class="cards cards--3">
+      <article class="card card--problem" data-anim>
+        <span class="card__ic">📉</span>
+        <h3>Engajamento</h3>
+        <p>Conteúdo descontextualizado desmotiva o aluno e fragmenta a aprendizagem.</p>
+      </article>
+      <article class="card card--problem" data-anim>
+        <span class="card__ic">🧭</span>
+        <h3>Alinhamento à BNCC</h3>
+        <p>Aprendizagem que mobilize habilidades de forma ativa.</p>
+      </article>
+      <article class="card card--problem" data-anim>
+        <span class="card__ic">⚖️</span>
+        <h3>Avaliação em escala</h3>
+        <p>Interpretação e argumentação são difíceis de medir em turmas numerosas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ 04 · A SOLUÇÃO ============ -->
+<section class="slide" data-title="A solução">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold"></span><span class="blob blob--leaf blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap split">
+    <div class="split__copy">
+      <span class="kicker" data-anim>A solução</span>
+      <h2 class="title" data-anim>Um jogo que <em>avalia com IA</em></h2>
+      <p class="lead" data-anim>Aventuras interdisciplinares e multiplayer alinhadas à BNCC. NPCs históricos e corretores com IA avaliam respostas e interpretações dentro do contexto narrativo, com feedback formativo individualizado em escala.</p>
+      <ul class="checks">
+        <li data-anim><b>Cooperativo:</b> todos jogam juntos, a vitória é da equipe</li>
+        <li data-anim><b>Conteúdo autoral:</b> cenários da história do Brasil em 3D</li>
+        <li data-anim><b>Avaliação no contexto:</b> a IA lê resposta aberta sem quebrar a imersão</li>
+        <li data-anim><b>Acessível:</b> roda em computador de laboratório de escola pública</li>
+      </ul>
+      <div class="statrow" data-anim>
+        <div class="stat"><b class="count" data-to="25">0</b><span>aventuras</span></div>
+        <div class="stat"><b class="count" data-to="297">0</b><span>tarefas pedagógicas</span></div>
+        <div class="stat"><b class="count" data-to="10">0</b><span>componentes</span></div>
+      </div>
+    </div>
+    <figure class="shot" data-anim data-full="assets/aventuras/personagens-historicos-ia.png" data-t="NPC histórico com IA" data-s="O personagem propõe o desafio e avalia a resposta dentro da narrativa">
+      <img src="assets/aventuras/personagens-historicos-ia.png" alt="NPC histórico avaliando o aluno com IA">
+      <figcaption>NPC histórico (IA) propõe e avalia desafios ao aluno</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 05 · COMO FUNCIONA ============ -->
+<section class="slide slide--soft" data-title="Como funciona">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Como funciona</span>
+    <h2 class="title" data-anim>O professor no <em>comando</em></h2>
+    <div class="steps">
+      <article class="step" data-anim>
+        <span class="step__num">01</span>
+        <h3>Escolhe a habilidade da BNCC</h3>
+        <p>No portal institucional, o professor seleciona a habilidade do seu planejamento e o sistema sugere as aventuras compatíveis, já alinhadas ao ano escolar.</p>
+      </article>
+      <article class="step" data-anim>
+        <span class="step__num">02</span>
+        <h3>Acompanha a turma em tempo real</h3>
+        <p>Durante a viagem pelo tempo, os alunos trabalham em equipe para resolver enigmas. O mapa ao vivo mostra o progresso de cada estudante no cenário selecionado.</p>
+      </article>
+      <article class="step" data-anim>
+        <span class="step__num">03</span>
+        <h3>Recebe os resultados no dashboard</h3>
+        <p>Educadores e gestores acompanham os resultados da aula por aluno, turma e habilidade, em um painel pensado para a rotina pedagógica.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · AVENTURAS ============ -->
+<section class="slide slide--dark" data-title="Aventuras">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--glow"></span><span class="blob blob--teal blob--glow"></span><span class="motes motes--light"></span></div>
+  <div class="wrap">
+    <span class="kicker kicker--light" data-anim>Catálogo autoral</span>
+    <h2 class="title title--light" data-anim>Os mundos da <em>Ludotopia</em></h2>
+    <p class="lead lead--light" data-anim>Cada aventura é criada pela nossa equipe com a habilidade embutida na mecânica, em temas diversos e com colaboração entre disciplinas. <b class="hint-click">Clique para ampliar.</b></p>
+    <div class="gallery">
+      <figure class="gal" data-anim data-full="assets/aventuras/brasil-utopico.png" data-t="O Brasil utópico" data-s="O futuro que a turma imagina e protege">
+        <img src="assets/aventuras/brasil-utopico.png" alt="O Brasil utópico">
+        <figcaption><b>O Brasil utópico</b><span>O futuro que a turma imagina e protege</span></figcaption>
+      </figure>
+      <figure class="gal" data-anim data-full="assets/aventuras/geografia-mundo-antigo.png" data-t="Geografia no mundo antigo" data-s="Civilizações e territórios da Antiguidade">
+        <img src="assets/aventuras/geografia-mundo-antigo.png" alt="Geografia no mundo antigo">
+        <figcaption><b>Geografia no mundo antigo</b><span>Civilizações e territórios da Antiguidade</span></figcaption>
+      </figure>
+      <figure class="gal" data-anim data-full="assets/aventuras/personagens-historicos-ia.png" data-t="Personagens históricos com IA" data-s="Converse com figuras do passado, guiado por IA">
+        <img src="assets/aventuras/personagens-historicos-ia.png" alt="Personagens históricos com IA">
+        <figcaption><b>Personagens históricos com IA</b><span>Converse com figuras do passado</span></figcaption>
+      </figure>
+      <figure class="gal" data-anim data-full="assets/aventuras/desafio-logica.jpg" data-t="Desafio de lógica cooperativo" data-s="Programação em equipe para abrir o enigma">
+        <img src="assets/aventuras/desafio-logica.jpg" alt="Desafio de lógica cooperativo">
+        <figcaption><b>Desafio de lógica</b><span>Programação em equipe para abrir o enigma</span></figcaption>
+      </figure>
+      <figure class="gal" data-anim data-full="assets/aventuras/pensamento-computacional.png" data-t="Pensamento computacional" data-s="Habilidade da BNCC já implementada">
+        <img src="assets/aventuras/pensamento-computacional.png" alt="Pensamento computacional">
+        <figcaption><b>Pensamento computacional</b><span>Habilidade da BNCC já implementada</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · TECNOLOGIA ============ -->
+<section class="slide" data-title="Tecnologia">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--xl"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Tecnologia</span>
+    <h2 class="title" data-anim>Três camadas <em>próprias</em></h2>
+    <p class="lead" data-anim>Desenvolvidas em P&D com a EMBRAPII e a UFRN, pelo Instituto Metrópole Digital. Concluir a nossa própria IA é o que garante a segurança da informação dos estudantes e a independência tecnológica da plataforma.</p>
+    <div class="cards cards--3">
+      <article class="card card--tech" data-anim>
+        <span class="card__badge">Tecnologia própria</span>
+        <h3>Narrador Pedagógico</h3>
+        <p>Conduz a jornada em personagem. Interpreta resposta aberta e oral dentro da narrativa, provoca o raciocínio e devolve sem quebrar a imersão.</p>
+      </article>
+      <article class="card card--tech" data-anim>
+        <span class="card__badge">Tecnologia própria</span>
+        <h3>Central de Tarefas BNCC</h3>
+        <p>Pipeline de autoria que liga cada tarefa à habilidade oficial. As 1.408 habilidades do Fundamental estão mapeadas e disponíveis para a equipe pedagógica montar missões.</p>
+      </article>
+      <article class="card card--tech" data-anim>
+        <span class="card__badge">Tecnologia própria</span>
+        <h3>Avaliação por IA contextualizada</h3>
+        <p>Rubricas de excelência, desenvolvida e em desenvolvimento. Cada ação no jogo vira evidência rastreável, por aluno, turma e competência.</p>
+      </article>
+    </div>
+    <div class="techfoot" data-anim>
+      <span class="techfoot__label">P&D em parceria com</span>
+      <div class="techfoot__logos">
+        <img src="assets/parceiros/Embrapii.png" alt="EMBRAPII">
+        <span class="techfoot__txt">UFRN · Instituto Metrópole Digital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · BNCC ============ -->
+<section class="slide slide--bncc" data-title="BNCC">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--glow"></span><span class="sunrays"></span><span class="motes"></span></div>
+  <div class="wrap wrap--center">
+    <span class="badge" data-anim>BNCC na íntegra</span>
+    <h2 class="bignum" data-anim><b class="count" data-to="1408">0</b></h2>
+    <p class="bignum__sub" data-anim>habilidades do Ensino Fundamental mapeadas, em todos os componentes curriculares</p>
+    <ul class="chips" data-anim>
+      <li>Língua Portuguesa</li><li>Matemática</li><li>História</li><li>Geografia</li><li>Ciências</li>
+      <li>Arte</li><li>Educação Física</li><li>Língua Inglesa</li><li>Ensino Religioso</li><li>Pensamento Computacional</li>
+    </ul>
+    <p class="footnote footnote--center" data-anim>O mapeamento é a estrutura de dados do produto: toda tarefa nasce vinculada a um código oficial, e é isso que organiza o relatório na reunião pedagógica.</p>
+  </div>
+</section>
+
+<!-- ============ 09 · PORTAL ============ -->
+<section class="slide slide--soft" data-title="Portal do educador">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap split split--rev">
+    <figure class="shot shot--panel" data-anim data-full="assets/portal/dashboard.png" data-t="Painel do Professor" data-s="Turmas, conquistas e desempenho por habilidade da BNCC">
+      <img src="assets/portal/dashboard.png" alt="Painel do professor da Ludotopia">
+      <figcaption>Painel do Professor · turmas, conquistas e desempenho</figcaption>
+    </figure>
+    <div class="split__copy">
+      <span class="kicker" data-anim>Portal do educador</span>
+      <h2 class="title" data-anim>Onde o jogo vira <em>evidência</em></h2>
+      <p class="lead" data-anim>O professor vê valor na aula e a coordenação vê valor no dado. É o que sustenta a adoção da plataforma no dia a dia da escola.</p>
+      <ul class="checks">
+        <li data-anim><b>Mapa da turma ao vivo:</b> quem avançou e quem precisa de apoio, durante a aula</li>
+        <li data-anim><b>Dashboards por habilidade:</b> por aluno, turma ou competência</li>
+        <li data-anim><b>Rubricas configuráveis:</b> a equipe pedagógica define os critérios</li>
+        <li data-anim><b>Missões montáveis:</b> a coordenação adapta ao projeto pedagógico da escola</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · VISÃO DE FUTURO ============ -->
+<section class="slide slide--future" data-title="Visão de futuro">
+  <div class="organic" aria-hidden="true">
+    <span class="blob blob--leaf blob--xl"></span>
+    <span class="blob blob--gold blob--glow"></span>
+    <span class="sunrays"></span>
+    <span class="motes motes--light"></span>
+  </div>
+  <div class="wrap split">
+    <div class="split__copy">
+      <span class="kicker kicker--light" data-anim>Visão de futuro</span>
+      <h2 class="title title--light" data-anim>Educar para o <em>amanhã</em></h2>
+      <p class="lead lead--light" data-anim>A Ludotopia usa metodologias de <b>Design de Futuros</b> desenvolvida pelo instituto <b>Teaching for the Future</b>. O aluno não visita o passado por nostalgia: ele volta para entender como se constrói o amanhã.</p>
+      <ul class="checks checks--light">
+        <li data-anim><b>Equilíbrio entre meio ambiente e avanço tecnológico</b> como tese do mundo do jogo</li>
+        <li data-anim><b>Horizonte emancipador</b> imaginar mundos possíveis é uma tarefa pedagógica do século XXI</li>
+        <li data-anim><b>Protagonismo juvenil:</b> apresentamos um futuro emancipador</li>
+      </ul>
+    </div>
+    <div class="futurecard" data-anim>
+      <span class="futurecard__tag">ODS 4 · ONU</span>
+      <p class="futurecard__q">A Ludotopia se alinha à ODS 4 da ONU: educação de qualidade e resultados de aprendizagem relevantes.</p>
+      <p class="futurecard__p">Imaginar futuros possíveis é competência prevista na Base, e é a espinha do nosso mundo. Um Brasil utópico é um convite para que o estudante se veja como autor desse futuro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · POTENCIAL DE MERCADO ============ -->
+<section class="slide slide--soft" data-title="Potencial de mercado">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--xl"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Potencial de mercado · 2035</span>
+    <h2 class="title" data-anim>Com <em>10% das escolas</em>, R$ 1,4 bilhão por ano</h2>
+    <div class="pot">
+      <div class="pot__conta">
+        <article class="potrow potrow--pub" data-anim>
+          <span class="potrow__tag">10% da rede pública</span>
+          <div class="potrow__eq">
+            <b>3,8 mi</b><span>alunos</span>
+            <i>×</i>
+            <b>R$ 10</b><span>por mês</span>
+            <i>=</i>
+            <b class="potrow__res">R$ 451 mi<small>/ano</small></b>
+          </div>
+        </article>
+        <article class="potrow potrow--priv" data-anim>
+          <span class="potrow__tag">10% das escolas privadas</span>
+          <div class="potrow__eq">
+            <b>0,9 mi</b><span>alunos</span>
+            <i>×</i>
+            <b>R$ 80</b><span>por mês</span>
+            <i>=</i>
+            <b class="potrow__res">R$ 902 mi<small>/ano</small></b>
+          </div>
+        </article>
+        <article class="potrow potrow--tot" data-anim>
+          <span class="potrow__tag potrow__tag--tot">Faturamento potencial</span>
+          <b class="pot__num">R$ 1,4 bi<small>/ano</small></b>
+        </article>
+      </div>
+    </div>
+    <p class="footnote" data-anim><b>Tecnologia única, inexigibilidade de licitação:</b> é o que abre a rede pública, onde está o volume de alunos. Base: 37,6 mi de matrículas públicas e 9,4 mi privadas (Censo Escolar/INEP 2024).</p>
+  </div>
+</section>
+
+<!-- ============ 12 · TRAÇÃO ============ -->
+<section class="slide" data-title="Tração e validação">
+  <div class="organic" aria-hidden="true"><span class="blob blob--leaf"></span><span class="blob blob--gold blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Tração e validação</span>
+    <h2 class="title" data-anim>Provado em <em>sala de aula</em></h2>
+    <p class="lead" data-anim>O protótipo já foi testado com turmas reais e reconhecido por programas de fomento. O que buscamos agora é estrutura para levar a plataforma a mais escolas.</p>
+    <div class="cards cards--4">
+      <article class="card card--val" data-anim>
+        <span class="card__ic">🎮</span>
+        <h3>Piloto com estudantes</h3>
+        <p>Evento piloto na <b>Nave do Conhecimento</b> (Rio de Janeiro) e implementação de protótipos em escolas públicas do Rio.</p>
+      </article>
+      <article class="card card--val" data-anim>
+        <span class="card__ic">🔬</span>
+        <h3>Selecionada EMBRAPII</h3>
+        <p>Reconhecimento pela inovação em P&D e tecnologia, com a IA desenvolvida junto à <b>UFRN · Instituto Metrópole Digital</b>.</p>
+      </article>
+      <article class="card card--val" data-anim>
+        <span class="card__ic">🏅</span>
+        <h3>Hub FAPERJ</h3>
+        <p>Chegamos à <b>3ª fase</b> do programa de fomento. Também aprovados no <b>Sebrae Games RJ</b> e inscritos no <b>Centelha 3</b>.</p>
+      </article>
+      <article class="card card--val" data-anim>
+        <span class="card__ic">🏛️</span>
+        <h3>Apoio municipal</h3>
+        <p>Parceria com o <b>ICETIM</b> e o programa <b>Maricá do Futuro</b>, com apoio técnico e piloto em escola pública.</p>
+      </article>
+    </div>
+    <div class="logos" data-anim>
+      <img src="assets/parceiros/Embrapii.png" alt="EMBRAPII">
+      <img src="assets/parceiros/Logo-Ictim-Color-7.png" alt="ICETIM">
+      <img src="assets/parceiros/LOgoMarica.png" alt="Prefeitura de Maricá">
+      <img src="assets/parceiros/faperj.jpg" alt="FAPERJ">
+      <img src="assets/parceiros/sebrae.png" alt="SEBRAE">
+      <img src="assets/parceiros/Playbor-Logo-2017-08-200x53.png" alt="Playbor">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · EQUIPE ============ -->
+<section class="slide slide--soft" data-title="Equipe">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--sm"></span><span class="blob blob--gold blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap wrap--center">
+    <span class="kicker" data-anim>Quem faz</span>
+    <h2 class="title title--center" data-anim>Uma equipe <em>multidisciplinar</em></h2><br>
+
+    <div class="team">
+      <figure class="member" data-anim>
+        <img src="assets/equipe/paulo.png" alt="Paulo Correia">
+        <figcaption><b>Paulo Correia</b><span>Criador e desenvolvedor</span></figcaption>
+      </figure>
+      <figure class="member" data-anim>
+        <img src="assets/equipe/priscila.png" alt="Priscila Bento">
+        <figcaption><b>Priscila Bento</b><span>Pedagoga</span></figcaption>
+      </figure>
+      <figure class="member" data-anim>
+        <img src="assets/equipe/luana.png" alt="Luana Macedo">
+        <figcaption><b>Luana Macedo</b><span>Roteirista</span></figcaption>
+      </figure>
+      <figure class="member" data-anim>
+        <img src="assets/equipe/rodrigo.png" alt="Rodrigo Rezende">
+        <figcaption><b>Rodrigo Rezende</b><span>Diretor Criativo</span></figcaption>
+      </figure>
+      <figure class="member" data-anim>
+        <img src="assets/equipe/giordano.png" alt="Giordano Nin">
+        <figcaption><b>Giordano Nin</b><span>Game Designer</span></figcaption>
+      </figure>
+    </div>
+    <p class="footnote footnote--center" data-anim>Com o apoio de uma rede de colaboradores e das equipes técnicas da UFRN e do Instituto Metrópole Digital.</p>
+  </div>
+</section>
+
+<!-- ============ 14 · MODELO / B2G ============ -->
+<section class="slide" data-title="Modelo e B2G">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--xl"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Modelo de negócio</span>
+    <h2 class="title" data-anim>SaaS por assinatura, com um <em>caminho no setor público</em></h2>
+    <p class="lead" data-anim>Licença por aluno/ano, com escala em redes de ensino e secretarias.</p>
+    <div class="unlock unlock--solo" data-anim>
+      <span class="unlock__tag">O caminho</span>
+      <p class="unlock__eq">
+        <b>Tecnologia própria</b> <i>+</i> <b>conteúdo autoral</b> <i>+</i> <b>características singulares</b>
+      </p>
+      <span class="unlock__arrow">↓</span>
+      <p class="unlock__res">Podem sustentar a condição de fornecedor exclusivo e <b>abrir caminho para a inexigibilidade</b> de licitação (Lei 14.133/2021, art. 74)</p>
+      <span class="unlock__note">Depende de atestado de exclusividade e está em avaliação jurídica. É uma via em construção, não uma garantia.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 · PRÓXIMOS 12 MESES ============ -->
+<section class="slide slide--soft" data-title="Próximos 12 meses">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--sm"></span><span class="motes"></span></div>
+  <div class="wrap">
+    <span class="kicker" data-anim>Próximos passos</span>
+    <h2 class="title" data-anim>O caminho dos próximos <em>12 meses</em></h2>
+    <p class="lead" data-anim>A operação comercial começa <b>ainda neste semestre</b>, com os pilotos em campo servindo de caso para as primeiras escolas.</p>
+    <div class="timeline">
+      <article class="tl" data-anim>
+        <span class="tl__dot"></span>
+        <span class="tl__when">Este semestre</span>
+        <h3>Início da operação comercial</h3>
+        <p>Primeiras escolas particulares e conclusão da nossa IA própria com a equipe do Instituto Metrópole Digital.</p>
+      </article>
+      <article class="tl" data-anim>
+        <span class="tl__dot"></span>
+        <span class="tl__when">3 a 6 meses</span>
+        <h3>Catálogo e pilotos</h3>
+        <p>Trilhas do 7º e 8º ano finalizadas, novos cenários da história do Brasil em 3D e pilotos em Maricá, Barra Mansa e Rio.</p>
+      </article>
+      <article class="tl" data-anim>
+        <span class="tl__dot"></span>
+        <span class="tl__when">6 a 9 meses</span>
+        <h3>Estrutura comercial em SP</h3>
+        <p>Presença onde há maior concentração de escolas particulares, com os casos dos pilotos documentados.</p>
+      </article>
+      <article class="tl" data-anim>
+        <span class="tl__dot"></span>
+        <span class="tl__when">12 meses</span>
+        <h3>Primeiros contratos de rede</h3>
+        <p>Converter piloto municipal em contrato de secretaria e preparar a entrada no Ensino Médio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 · CENÁRIOS ============ -->
+<section class="slide slide--dark" data-title="Cenários em 5 anos">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--glow"></span><span class="blob blob--teal blob--glow"></span><span class="motes motes--light"></span></div>
+  <div class="wrap">
+    <span class="kicker kicker--light" data-anim>Projeção · todos partem de 2.000 alunos no Rio</span>
+    <h2 class="title title--light" data-anim>Três cenários em <em>5 anos</em></h2>
+    <div class="pipe" data-anim>
+      <span class="pipe__tag">Em negociação agora</span>
+      <div class="pipe__items">
+        <span class="pipe__item"><b>GET Rio</b>300 escolas · ≈ 23 mil alunos de 4º e 5º ano</span>
+        <span class="pipe__item"><b>Maricá</b>10 mil alunos</span>
+        <span class="pipe__item"><b>+ 2 prefeituras</b>em negociação</span>
+        <span class="pipe__item"><b>2 escolas particulares</b>R$ 200 mil/ano</span>
+      </div>
+      <b class="pipe__num">R$ 4,2 M<small>/ano</small></b>
+    </div>
+    <div class="scen">
+      <article class="scencard scencard--cons" data-anim>
+        <span class="scencard__tag">Conservador</span>
+        <b class="scencard__num">23 mil</b>
+        <span class="scencard__lab">alunos no ano 5</span>
+        <ul class="scencard__list">
+          <li>Entrada de <b>2.000 alunos</b> vira só o <b>GET Rio</b></li>
+          <li>Receita anual <b>R$ 2,8 M</b></li>
+          <li>Valor da empresa <b>≈ R$ 8 M</b></li>
+        </ul>
+      </article>
+      <article class="scencard scencard--real" data-anim>
+        <span class="scencard__tag">Realista</span>
+        <b class="scencard__num">60 mil</b>
+        <span class="scencard__lab">alunos no ano 5</span>
+        <ul class="scencard__list">
+          <li>GET Rio <b>+ Maricá + as outras 2 prefeituras</b></li>
+          <li>Receita anual <b>R$ 7,2 M</b></li>
+          <li>Valor da empresa <b>≈ R$ 25 M</b></li>
+        </ul>
+      </article>
+      <article class="scencard scencard--otim" data-anim>
+        <span class="scencard__tag">Otimista</span>
+        <b class="scencard__num">150 mil</b>
+        <span class="scencard__lab">alunos no ano 5</span>
+        <ul class="scencard__list">
+          <li>Novas redes municipais <b>+ 1 rede estadual</b></li>
+          <li>Receita anual <b>R$ 18 M</b></li>
+          <li>Valor da empresa <b>≈ R$ 72 M</b></li>
+        </ul>
+      </article>
+    </div>
+    <p class="premissas" data-anim>Licença de R$ 10/aluno/mês na rede pública. Empresa a 3× a receita anual no conservador, 3,5× no realista, 4× no otimista. GET Rio: 300 escolas ≈ 23 mil alunos de 4º e 5º ano (SME-Rio, 2025).
+      <i>Negociações em andamento não são contratos assinados; projeções não constituem promessa de retorno.</i></p>
+  </div>
+</section>
+
+<!-- ============ 17 · PROPOSTA A · R$ 250 MIL ============ -->
+<section class="slide slide--dark slide--ask" data-title="Proposta · R$ 250 mil">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--glow"></span><span class="blob blob--teal blob--glow"></span><span class="sunrays"></span><span class="motes motes--light"></span></div>
+  <div class="wrap">
+    <span class="kicker kicker--light" data-anim>Proposta A · tecnologia, catálogo e mercado</span>
+    <h2 class="title title--light" data-anim>R$ 250 mil · <em>a proposta completa</em></h2>
+    <p class="lead lead--light" data-anim>Conclui a IA, entrega o catálogo e monta a estrutura comercial para converter o pipeline em contrato e ir além dele.</p>
+    <div class="askgrid">
+      <div class="askgrid__main">
+        <div class="terms terms--3">
+          <div class="term" data-anim><span class="term__k">Aporte</span><b class="term__v">R$ 250 mil</b></div>
+          <div class="term" data-anim><span class="term__k">Instrumento</span><b class="term__v">Participação societária</b></div>
+          <div class="term" data-anim><span class="term__k">Participação</span><b class="term__v">12,5%</b></div>
+        </div>
+        <div class="usebox" data-anim>
+          <h3 class="usebox__h">Uso dos recursos</h3>
+          <div class="usebar">
+            <span class="usebar__seg usebar__seg--a" style="--w:55%"><b>55%</b> Estrutura comercial</span>
+            <span class="usebar__seg usebar__seg--b" style="--w:45%"><b>45%</b> IA e catálogo</span>
+          </div>
+          <p class="usebox__note">Inclui tudo das Propostas B e C, mais a operação comercial e licença gratuita para 3 escolas públicas.</p>
+        </div>
+      </div>
+      <aside class="ret ret--hero" data-anim>
+        <span class="ret__tag">Retorno estimado · 5 anos</span>
+        <span class="ret__lab">Cenário conservador</span>
+        <b class="ret__num">≈ R$ 1,0 M</b>
+        <span class="ret__mult">4,0× o investido</span>
+        <ul class="ret__list">
+          <li>No cenário realista: <b>≈ R$ 3,1 M</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18 · PROPOSTA B · R$ 100 MIL ============ -->
+<section class="slide slide--dark slide--ask" data-title="Proposta · R$ 100 mil">
+  <div class="organic" aria-hidden="true"><span class="blob blob--gold blob--glow"></span><span class="blob blob--teal blob--glow"></span><span class="motes motes--light"></span></div>
+  <div class="wrap">
+    <span class="kicker kicker--light" data-anim>Proposta B · tecnologia e catálogo</span>
+    <h2 class="title title--light" data-anim>R$ 100 mil · <em>IA e catálogo</em></h2>
+    <p class="lead lead--light" data-anim>Conclui a IA e entrega o catálogo que o pipeline pede: o GET Rio é 4º e 5º ano, e são essas trilhas que precisam estar prontas para a rede assinar.</p>
+    <div class="askgrid">
+      <div class="askgrid__main">
+        <div class="terms terms--3">
+          <div class="term" data-anim><span class="term__k">Aporte</span><b class="term__v">R$ 100 mil</b></div>
+          <div class="term" data-anim><span class="term__k">Instrumento</span><b class="term__v">Participação societária</b></div>
+          <div class="term" data-anim><span class="term__k">Participação</span><b class="term__v">5%</b></div>
+        </div>
+        <div class="usebox" data-anim>
+          <h3 class="usebox__h">Uso dos recursos</h3>
+          <ul class="uselist">
+            <li>Tudo da <b>Proposta C</b>: IA própria e segurança da informação</li>
+            <li><b>Trilhas de 4º e 5º ano:</b> o conteúdo que o GET Rio precisa</li>
+            <li><b>Trilhas de 7º e 8º ano</b> e cenários do Brasil em 3D</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="ret" data-anim>
+        <span class="ret__tag">Retorno estimado · 5 anos</span>
+        <span class="ret__lab">Cenário conservador</span>
+        <b class="ret__num">≈ R$ 400 mil</b>
+        <span class="ret__mult">4,0× o investido</span>
+        <ul class="ret__list">
+          <li>No cenário realista: <b>≈ R$ 1,25 M</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19 · PROPOSTA C · R$ 70 MIL ============ -->
+<section class="slide slide--dark slide--ask" data-title="Proposta · R$ 70 mil">
+  <div class="organic" aria-hidden="true"><span class="blob blob--teal blob--glow"></span><span class="motes motes--light"></span></div>
+  <div class="wrap">
+    <span class="kicker kicker--light" data-anim>Proposta C · foco em tecnologia</span>
+    <h2 class="title title--light" data-anim>R$ 70 mil · <em>IA própria</em></h2>
+    <p class="lead lead--light" data-anim>Conclui a nossa IA própria: cobre a contrapartida da empresa no P&D com a EMBRAPII, executado pela UFRN. É a condição técnica para atender rede pública, onde os dados são de menores.</p>
+    <div class="askgrid">
+      <div class="askgrid__main">
+        <div class="terms terms--3">
+          <div class="term" data-anim><span class="term__k">Aporte</span><b class="term__v">R$ 70 mil</b></div>
+          <div class="term" data-anim><span class="term__k">Instrumento</span><b class="term__v">Participação societária</b></div>
+          <div class="term" data-anim><span class="term__k">Participação</span><b class="term__v">3,5%</b></div>
+        </div>
+        <div class="usebox" data-anim>
+          <h3 class="usebox__h">Uso dos recursos</h3>
+          <ul class="uselist">
+            <li><b>IA proprietária concluída</b>, sem depender de terceiros no núcleo</li>
+            <li><b>Segurança da informação:</b> requisito para fechar GET Rio e Maricá</li>
+            <li><b>Aproveita o P&D em andamento</b> com a UFRN, já contratado</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="ret" data-anim>
+        <span class="ret__tag">Retorno estimado · 5 anos</span>
+        <span class="ret__lab">Cenário conservador</span>
+        <b class="ret__num">≈ R$ 280 mil</b>
+        <span class="ret__mult">4,0× o investido</span>
+        <ul class="ret__list">
+          <li>No cenário realista: <b>≈ R$ 875 mil</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19 · FECHAMENTO ============ -->
+<section class="slide slide--close" data-title="Fechamento">
+  <div class="organic" aria-hidden="true">
+    <span class="blob blob--gold"></span><span class="blob blob--teal"></span><span class="blob blob--leaf"></span>
+    <span class="sunrays"></span><span class="motes"></span>
+  </div>
+  <div class="wrap wrap--center close">
+    <img class="close__logo" src="assets/logo/ludotopia-preto.png" alt="Ludotopia" data-anim>
+    <h2 class="close__title" data-anim>Pelo poder do imaginário,<br><em>moldaremos o amanhã</em></h2>
+    <p class="close__lead" data-anim>Venha ver o ensino do futuro conosco.</p>
+    <div class="close__cta" data-anim>
+      <a class="btn btn--gold" href="mailto:contato@ludotopia.com.br">contato@ludotopia.com.br</a>
+      <div class="close__links">
+        <span>ludotopia.com.br</span>
+        <span class="sep"></span>
+        <span>21 97179-0367</span>
+      </div>
+      <span class="close__who">Ludotopia · 2026 </span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="js/pitch.js"></script>
+</body>
+</html>
